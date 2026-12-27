@@ -13,7 +13,8 @@ const JUMP_TICKS = 48;
 export const LEVEL_POINTS = 100;
 
 export type Kind = 'cucumber' | 'highBird' | 'lowBird' | 'yarn' | 'flock' | 'ufo';
-export interface Thing { kind: Kind; x: number; y: number; w: number; h: number; count: number }
+/** `was` is where it stood one tick ago, so the picture can glide between ticks. */
+export interface Thing { kind: Kind; x: number; y: number; w: number; h: number; count: number; was: { x: number; y: number } }
 
 /** What can turn up at each level. A kind listed twice turns up more often. */
 const LEVELS: Kind[][] = [
@@ -37,12 +38,13 @@ export interface World {
   /** Ticks a jump press is still remembered for. */
   held: number;
   things: Thing[];
+  was: { y: number; distance: number };
   next: { kind: Kind; gap: number };
 }
 export interface Input { jump: boolean; duck: boolean }
 
 export const newWorld = (width: number): World => ({
-  width, distance: 0, y: STAND, speedY: 0, ducking: false, held: 0, things: [],
+  width, distance: 0, y: STAND, speedY: 0, ducking: false, held: 0, things: [], was: { y: STAND, distance: 0 },
   next: { kind: 'cucumber', gap: width * 0.6 },
 });
 
@@ -51,9 +53,9 @@ export const levelOf = (w: World) => 1 + Math.floor(pointsOf(w) / LEVEL_POINTS);
 export const isGrounded = (w: World) => w.y >= STAND;
 
 /** Faster with distance. A short track (a phone) tops out sooner, or there would be no time to react. */
-const speedOf = (w: World) => Math.min(2.3 + w.width / 140, 1.7 + w.distance / 2800);
+const speedOf = (w: World) => Math.min(2.6 + w.width / 140, 2.3 + w.distance / 2800);
 
-function make(kind: Kind, x: number, level: number, random: () => number): Thing {
+function make(kind: Kind, x: number, level: number, random: () => number): Omit<Thing, 'was'> {
   const { w, h } = sprites.cucumber;
   const bird = sprites.birdA;
   switch (kind) {
@@ -93,6 +95,7 @@ function touches(w: World, t: Thing) {
 export function tick(w: World, input: Input, random: () => number = Math.random) {
   const before = levelOf(w);
   const speed = speedOf(w);
+  w.was = { y: w.y, distance: w.distance };
   w.distance += speed;
 
   if (input.jump) w.held = 8; // a slightly early press still counts
@@ -109,6 +112,7 @@ export function tick(w: World, input: Input, random: () => number = Math.random)
   if (isGrounded(w)) w.speedY = 0;
 
   for (const t of w.things) {
+    t.was = { x: t.x, y: t.y };
     t.x -= speed + (t.kind === 'yarn' ? YARN_ROLL : 0);
     if (t.kind === 'ufo' && t.x < w.width * 0.9) t.y = Math.min(GROUND - t.h, t.y + 4);
   }
@@ -116,7 +120,8 @@ export function tick(w: World, input: Input, random: () => number = Math.random)
 
   w.next.gap -= speed;
   if (w.next.gap <= 0) {
-    w.things.push(make(w.next.kind, w.width + 6, levelOf(w), random));
+    const thing = make(w.next.kind, w.width + 6, levelOf(w), random);
+    w.things.push({ ...thing, was: { x: thing.x, y: thing.y } });
     w.next = plan(w, speed, random);
   }
   return { jumped, levelledUp: levelOf(w) > before, hit: w.things.find((t) => touches(w, t)) ?? null };

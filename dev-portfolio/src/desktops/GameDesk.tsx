@@ -26,7 +26,7 @@ const CAKE_SHOP: Game = {
 /** Add a game here and it gets its own card. */
 const GAMES: Game[] = [
   { file: 'cat-run.exe', name: 'cat run', blurb: 'Jump, duck, survive. It gets harder every 100 points.', art: 'catWalkA', Play: CatRun },
-  { file: 'matching.exe', name: 'matching', blurb: 'Match the whole pile. You have 30 seconds.', art: 'cards', Play: Matching },
+  { file: 'matching.exe', name: 'matching', blurb: 'Find the pairs from memory before time runs out.', art: 'cards', Play: Matching },
   CAKE_SHOP,
 ];
 

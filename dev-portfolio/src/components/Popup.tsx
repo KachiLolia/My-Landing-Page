@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
 interface PopupProps {
   title: string;
@@ -14,7 +14,8 @@ interface PopupProps {
 export function Popup({ title, pill, wide, onClose, children }: PopupProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  // Before the contents run their own effects: a game measures its size, which is 0 while the window is closed.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
     return () => dialog?.close();

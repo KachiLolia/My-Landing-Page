@@ -525,6 +525,10 @@
   }
 
   /* ---------- decoration and pets ---------- */
+  /* Nothing behind an open window needs to move, and a game needs the power. */
+  .desk:has(dialog[open]) :is(.bits, .floor) * {
+    animation-play-state: paused !important;
+  }
   .bits,
   .floor {
     position: absolute;
@@ -1488,45 +1492,57 @@
     background: var(--p);
   }
   .card-table {
-    position: relative;
-    aspect-ratio: 5.2 / 5;
+    display: grid;
+    gap: 6px;
+    padding: 8px;
     background: #6fae7c;
     border: 2px solid var(--c);
-    isolation: isolate;
   }
   .card-table:focus-visible {
     outline-offset: 2px;
   }
   .card {
+    position: relative;
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transition: transform 0.22s;
+    touch-action: manipulation;
+  }
+  .card[data-up='true'] {
+    transform: rotateY(180deg);
+  }
+  .card-back,
+  .card-face {
     position: absolute;
+    inset: 0;
     display: grid;
     place-items: center;
-    width: 18.6%;
-    height: 22.2%;
-    background: #fff8ee;
     border: 2px solid #3a2340;
+    backface-visibility: hidden;
+  }
+  .card-back {
+    background: repeating-conic-gradient(#d94f88 0 25%, #c63f78 0 50%) 0 0 / 12px 12px;
+  }
+  .card-face {
+    background: #fff8ee;
     box-shadow: inset -3px -4px 0 #ecd9c0;
-    transition: translate 0.1s;
+    transform: rotateY(180deg);
   }
   .card svg {
-    width: 66%;
-    height: 66%;
+    width: 62%;
+    height: 62%;
   }
-  .card:disabled {
-    background: #b9aeb4;
+  .card-back svg {
+    width: 38%;
+    height: 38%;
+  }
+  .card[data-matched='true'] .card-face {
+    background: #fbe08a;
     box-shadow: none;
   }
-  .card:disabled svg {
-    opacity: 0.45;
-  }
-  .card[aria-pressed='true'] {
-    background: #fbe08a;
-    box-shadow: 0 6px 0 #3a2340;
-    translate: 0 -6px;
-  }
-  .card[data-wrong='true'] {
+  .card[data-wrong='true'] .card-face {
     background: #ff9a9a;
-    animation: shake 0.3s steps(4);
+    box-shadow: none;
   }
 
   /* the cake */
@@ -1771,8 +1787,8 @@
   .cartridge:hover {
     translate: 0 -6px;
   }
-  .card:not(:disabled):hover {
-    background: #fff0c4;
+  .card:hover .card-back {
+    filter: brightness(1.12);
   }
   .shop button:hover {
     background: var(--y);
@@ -1786,14 +1802,6 @@
   }
   to {
     opacity: 0;
-  }
-}
-@keyframes shake {
-  25% {
-    transform: translateX(-5px);
-  }
-  75% {
-    transform: translateX(5px);
   }
 }
 @keyframes glow {
