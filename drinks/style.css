@@ -65,12 +65,41 @@ main {
   transition: background-color 0.3s;
 }
 .intro {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
 }
 .intro p { max-width: 34ch; }
+
+.currency {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: flex;
+  background: var(--counter);
+  color: var(--counter-text);
+  border-radius: 99px;
+}
+.currency label { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.currency input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.currency span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 99px;
+}
+.currency :checked + span { color: #fff; background: var(--pay); }
+.currency :focus-visible + span { outline: 3px solid var(--wall-text); outline-offset: 2px; }
 
 .lights {
   flex: none;

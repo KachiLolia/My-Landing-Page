@@ -14,34 +14,46 @@ function art(id) {
   return box;
 }
 
-/** What people read as the price, and whether it is still a placeholder. */
-function priceOf(drink) {
-  if (drink.anyAmount) return { text: 'you choose', missing: false };
-  if (typeof drink.price === 'number') return { text: `₦${drink.price.toLocaleString('en-NG')}`, missing: false };
-  return { text: '[price]', missing: true };
+/* The code is what Selar expects in its link. The field is the price in drinks.js. */
+const CURRENCIES = {
+  NGN: { sign: '₦', field: 'price' },
+  USD: { sign: '$', field: 'dollars' },
+};
+let currency = 'NGN';
+let picked = null;
+
+/** The price in the chosen currency, or null if there is none. */
+function amountOf(drink) {
+  const amount = drink[CURRENCIES[currency].field];
+  return typeof amount === 'number' ? amount : null;
 }
 
 function priceTag(drink) {
-  const { text, missing } = priceOf(drink);
-  return el('span', { className: missing ? 'todo' : 'price' }, text);
+  if (drink.anyAmount) return el('span', { className: 'price' }, 'you choose');
+  const amount = amountOf(drink);
+  if (amount === null) return el('span', { className: 'todo' }, '[price]');
+  return el('span', { className: 'price' }, CURRENCIES[currency].sign + amount.toLocaleString('en-NG'));
 }
 
 /* ---------- the shelves ---------- */
+const shelfPrices = new Map();
 for (const drink of window.DRINKS) {
+  const price = el('span', {}, priceTag(drink));
+  shelfPrices.set(drink, price);
   const input = el('input', { type: 'radio', name: 'drink', value: drink.id });
   // A browser can bring back the last choice on "back", so start clean.
   input.autocomplete = 'off';
   input.addEventListener('change', () => pick(drink));
   $('shelves').append(
     el('label', { className: 'slot' }, input, art(drink.id),
-      el('span', { className: 'tag' }, el('span', { className: 'name' }, drink.name), ' ', priceTag(drink))),
+      el('span', { className: 'tag' }, el('span', { className: 'name' }, drink.name), ' ', price)),
   );
 }
 
 /* ---------- the counter ---------- */
 function pick(drink) {
+  picked = drink;
   $('picked-name').textContent = drink.name;
-  $('picked-price').replaceChildren(priceTag(drink));
   $('picked-art').replaceChildren(art(drink.id));
   if (!reducedMotion.matches) {
     $('picked-art').firstChild.animate(
@@ -49,12 +61,29 @@ function pick(drink) {
       { duration: 280, easing: 'cubic-bezier(.3, 1.5, .6, 1)' },
     );
   }
-  // Selar fills in its amount box from ?amount=
+  showPrice();
+}
+
+/** Puts the picked drink's price and pay link on the counter. */
+function showPrice() {
+  $('picked-price').replaceChildren(priceTag(picked));
+  // Selar fills in its form from ?amount= and ?currency=
   const link = new URL(window.SELAR_PAGE);
-  if (typeof drink.price === 'number') link.searchParams.set('amount', drink.price);
+  const amount = amountOf(picked);
+  if (amount !== null) link.searchParams.set('amount', amount);
+  link.searchParams.set('currency', currency);
   $('pay').replaceChildren(
     el('a', { className: 'pay', href: link.href }, 'Pay on Selar'),
   );
+}
+
+/* ---------- naira or dollars ---------- */
+for (const input of document.querySelectorAll('[name=currency]')) {
+  input.addEventListener('change', () => {
+    currency = input.value;
+    for (const [drink, price] of shelfPrices) price.replaceChildren(priceTag(drink));
+    if (picked) showPrice();
+  });
 }
 
 /* ---------- the light switch ---------- */
