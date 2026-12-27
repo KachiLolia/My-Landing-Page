@@ -1,0 +1,322 @@
+/* A roadside shop in the pinks of the Selar page: baby pink wall, one stocked fridge.
+   Lights off, only the fridge glows. */
+:root {
+  color-scheme: light;
+  --wall: #f8c8d8;
+  --wall-text: #4d041c;
+  --floor: #670626;
+  --floor-text: #fff3ee;
+  --body: #b02f56;
+  --body-edge: #84203f;
+  --sign: #fbe9a6;
+  --sign-text: #670626;
+  --inside: #fffafa;
+  --inside-shade: #f7dfe6;
+  --rail: #dea3b5;
+  --inside-text: #3b0a1a;
+  --counter: #ffffff;
+  --counter-text: #3b0a1a;
+  --glow: 0 0 0 transparent;
+  --pay: #b02f56;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --wall: #2b0f19;
+  --wall-text: #f8dbe4;
+  --floor: #17070d;
+  --floor-text: #f0d3dc;
+  --body: #8f2344;
+  --body-edge: #5f132b;
+  --inside: #fff3f4;
+  --inside-shade: #f3cfd9;
+  --counter: #401a28;
+  --counter-text: #ffeef3;
+  --glow: 0 0 110px 10px rgb(255 190 208 / 0.34);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-bottom: 120px; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 400 16px/1.45 'DM Sans', system-ui, sans-serif;
+  color: var(--wall-text);
+  background: var(--floor);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:focus-visible { outline: 3px solid var(--wall-text); outline-offset: 3px; }
+
+/* ---------- the room ---------- */
+main {
+  flex: 1;
+  display: grid;
+  align-content: end;
+  gap: 16px;
+  padding: 14px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  background: linear-gradient(var(--wall) calc(100% - 130px), var(--floor) 0);
+  transition: background-color 0.3s;
+}
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.intro p { max-width: 34ch; }
+
+.lights {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 4px;
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.rocker {
+  position: relative;
+  width: 32px;
+  height: 42px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 2px 0 1px rgb(0 0 0 / 0.2);
+}
+.rocker::before {
+  content: '';
+  position: absolute;
+  inset: 8px 9px;
+  border-radius: 2px;
+  background: linear-gradient(#d3dadd 50%, #8d999f 50%);
+}
+[data-theme='dark'] .rocker { background: #c4ccc8; }
+[data-theme='dark'] .rocker::before { background: linear-gradient(#75827c 50%, #a9b4af 50%); }
+
+/* ---------- the fridge ---------- */
+.fridge {
+  position: relative;
+  padding: 0 10px 12px;
+  margin-bottom: 10px;
+  background: var(--body);
+  border-radius: 24px 24px 10px 10px;
+  box-shadow: inset -5px 0 0 var(--body-edge), var(--glow);
+  transition: box-shadow 0.4s;
+}
+.fridge::after {
+  content: '';
+  position: absolute;
+  inset: 100% 22px auto;
+  height: 10px;
+  border: solid var(--body-edge);
+  border-width: 0 26px;
+}
+h1 {
+  margin: 0 -10px 10px;
+  padding: 0.36em 4px 0.44em;
+  font: 800 clamp(26px, 8.2vw, 60px) / 1 'Parkinsans', 'DM Sans', sans-serif;
+  text-align: center;
+  color: var(--sign-text);
+  background: var(--sign);
+  border-radius: 24px 24px 0 0;
+}
+fieldset { min-width: 0; padding: 0; border: 0; }
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  color: var(--inside-text);
+  background: linear-gradient(90deg, var(--inside-shade), var(--inside) 14% 86%, var(--inside-shade));
+  border-radius: 6px;
+}
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.slot:last-child { grid-column: span 2; }
+.slot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.art { display: block; }
+.art svg { display: block; height: 100%; margin: auto; }
+.slot .art {
+  height: 122px;
+  margin-top: 16px;
+  transition: translate 0.18s ease-out;
+}
+/* The rail runs along the shelf, with a label for each drink. */
+.tag {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 62px;
+  padding: 7px 4px;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+  background: #fff;
+  border-top: 6px solid var(--rail);
+  box-shadow: inset -1px 0 0 var(--inside-shade);
+}
+.name { font-weight: 600; }
+.price { font-variant-numeric: tabular-nums; }
+.todo {
+  padding: 0 5px;
+  color: #12263a;
+  background: #ffe88f;
+  border: 1.5px dashed #7a5c00;
+  border-radius: 3px;
+}
+.slot:has(:checked) .art { translate: 0 -10px; }
+.slot:has(:checked) .tag { background: var(--sign); border-top-color: var(--pay); }
+.slot:has(:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 3px solid var(--sign-text);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.vent {
+  height: 18px;
+  margin-top: 12px;
+  background: repeating-linear-gradient(var(--body-edge) 0 3px, transparent 3px 7px);
+}
+
+/* ---------- the counter: stays in reach on a phone ---------- */
+.counter {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 84px;
+  margin-inline: -12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  color: var(--counter-text);
+  background: var(--counter);
+  border-top: 5px solid var(--pay);
+}
+.picked-art .art { height: 60px; }
+/* before anything is picked: the shadow of a bottle */
+.picked-art > svg { display: block; height: 60px; margin: auto; filter: brightness(0); opacity: 0.16; }
+[data-theme='dark'] .picked-art > svg { filter: brightness(0) invert(1); }
+.picked { display: grid; justify-items: start; line-height: 1.25; }
+.picked strong { font-family: 'Parkinsans', 'DM Sans', sans-serif; font-weight: 700; font-size: 17px; }
+.pay {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 20px;
+  font-family: 'Parkinsans', 'DM Sans', sans-serif;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: var(--pay);
+  border-radius: 99px;
+}
+.pay:active { background: #84203f; }
+.pay:focus-visible { outline-color: var(--counter-text); }
+
+footer {
+  display: grid;
+  gap: 6px;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  color: var(--floor-text);
+  background: var(--floor);
+}
+footer p { max-width: 62ch; }
+
+@media (hover: hover) {
+  .slot:not(:has(:checked)):hover .art { translate: 0 -5px; }
+  .pay:hover { background: #97264a; }
+}
+
+@media (min-width: 640px) {
+  main { padding-inline: 32px; }
+  .shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .slot:last-child { grid-column: auto; }
+  .slot .art { height: 170px; margin-top: 22px; }
+  .tag { font-size: 16px; }
+  .counter { margin-inline: -32px; padding-inline: 32px; }
+  footer { padding-inline: 32px; }
+}
+
+/* Wide screens: the counter stands on the floor beside the fridge.
+   Sizes follow the window height, so the fridge and the pay button both fit. */
+@media (min-width: 1024px) {
+  main {
+    grid-template: 'fridge intro' 1fr 'fridge counter' auto / minmax(0, clamp(700px, 108svh, 1080px)) clamp(320px, 42svh, 420px);
+    justify-content: center;
+    gap: clamp(14px, 3svh, 28px) clamp(36px, 4vw, 64px);
+    padding: clamp(12px, 2.8svh, 32px) 32px 0;
+    background: linear-gradient(var(--wall) calc(100% - 17svh), var(--floor) 0);
+  }
+  .fridge { grid-area: fridge; align-self: end; }
+  h1 {
+    padding: 0.28em 4px 0.38em;
+    font-size: clamp(34px, 7svh, 72px);
+  }
+  .slot .art { height: clamp(96px, 34svh - 72px, 300px); margin-top: clamp(10px, 2svh, 22px); }
+  .tag { min-height: 54px; padding-block: 5px; font-size: clamp(15px, 1.9svh, 19px); }
+  .vent { height: 14px; margin-top: 8px; }
+  .intro {
+    grid-area: intro;
+    align-self: end;
+    font-size: clamp(17px, 2.5svh, 24px);
+  }
+  .counter {
+    bottom: 10px;
+    grid-area: counter;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: clamp(8px, 1.8svh, 18px);
+    margin: 0 0 10px;
+    padding: clamp(12px, 2.6svh, 28px) 24px clamp(16px, 2.6svh, 28px);
+    text-align: center;
+    border-top-width: 0;
+    border-radius: 24px 24px 10px 10px;
+  }
+  .picked-art .art,
+  .picked-art > svg { height: clamp(90px, 33svh - 66px, 300px); }
+  .picked { justify-items: center; gap: 2px; }
+  .picked strong { font-size: clamp(20px, 2.8svh, 28px); }
+  /* Keeps the button's place, so nothing jumps on the first pick. */
+  #pay { width: 100%; min-height: 48px; }
+  footer {
+    justify-content: center;
+    padding-block: 12px;
+    text-align: center;
+  }
+  footer p { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
