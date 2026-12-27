@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev portfolio sketch: projects tab</title>
+<!--
+  Approved design sketch (v3). This is a visual reference, not production code.
+  Match the look, the colour tokens (see .os and .os.light) and the window anatomy.
+  Text in [square brackets] is placeholder copy that Lolia still has to supply.
+  Click the moon/sun switch top right to flip between the dark (cyberpunk) and light (pink and butter) themes.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+body{margin:0;padding:16px;background:#111;font-family:'DM Mono',monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.os{--bg:#0d0a1f;--grid:rgba(61,245,255,.06);--panel:#14102b;--text:#efe6ff;--nav-bg:#080614;--nav-line:#ff5cae;--status-bg:#080614;--status-fg:#3df5ff;--status-line:#3df5ff;--p:#ff5cae;--c:#3df5ff;--y:#ffe45e;--ink:#0d0a1f;--pillfg:#0d0a1f;--frame:#ff5cae;--ph-bg:rgba(255,228,94,.1);--ph-fg:#ffe45e;--shot-bg:#1d1840;--chrome-bg:#080614;--phtext:#ff8fc7}
+.os.light{--bg:#F8C8D8;--grid:rgba(58,52,91,.1);--panel:#FFF8EE;--text:#3a345b;--nav-bg:#FBE9A6;--nav-line:#3a345b;--status-bg:#670626;--status-fg:#FBE9A6;--status-line:#3a345b;--p:#670626;--c:#3a345b;--y:#FBE9A6;--ink:#FBE9A6;--pillfg:#670626;--frame:#3a345b;--ph-bg:#FBE9A6;--ph-fg:#670626;--shot-bg:#C9C4E6;--chrome-bg:#FFF8EE;--phtext:#670626}
+.os{max-width:900px;margin:0 auto;font-family:'DM Mono',monospace;background:var(--bg);border:3px solid var(--frame);border-radius:14px;overflow:hidden;color:var(--text)}
+.px{font-family:'Silkscreen',monospace;letter-spacing:.03em}
+.nav{display:flex;align-items:center;gap:8px;background:var(--nav-bg);border-bottom:2px solid var(--nav-line);padding:8px 10px;font-size:12px;flex-wrap:wrap}
+.nav .tab{border:2px solid var(--c);color:var(--c);padding:2px 10px;display:inline-flex;align-items:center;gap:5px}
+.nav .tab.on{background:var(--p);border-color:var(--p);color:var(--ink);box-shadow:3px 3px 0 var(--c)}
+.sw{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:2px solid var(--c);color:var(--c);padding:2px 6px;cursor:pointer;font-family:'Silkscreen',monospace;font-size:11px;border-radius:0}
+.sw .k{width:34px;height:16px;border:2px solid var(--c);position:relative;display:inline-block}
+.sw .k::after{content:"";position:absolute;top:1px;left:1px;width:10px;height:10px;background:var(--p);transition:left .2s}
+.os.light .sw .k::after{left:17px}
+.sw i{font-size:15px}
+.desk{padding:14px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;align-items:start;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.win{background:var(--panel);border:2px solid var(--p);box-shadow:5px 5px 0 var(--c);min-width:0}
+.win.c{border-color:var(--c);box-shadow:5px 5px 0 var(--p)}
+.tb{display:flex;align-items:center;gap:6px;padding:5px 8px;color:var(--ink);font-size:12px}
+.tb.p{background:var(--p)}.tb.c{background:var(--c)}
+.tb .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb i{width:10px;height:10px;border:1.5px solid var(--ink);display:inline-block}
+.pill{font-family:'DM Mono',monospace;font-size:11px;background:var(--y);color:var(--pillfg);border-radius:99px;padding:1px 8px;font-weight:500}
+.body{padding:10px;display:flex;flex-direction:column;gap:10px}
+.shot{border:2px solid var(--c);background:var(--shot-bg)}
+.shot.alt{border-color:var(--p)}
+.chrome{display:flex;align-items:center;gap:5px;background:var(--chrome-bg);border-bottom:2px solid var(--c);padding:4px 7px;font-size:11px;color:var(--c)}
+.shot.alt .chrome{border-color:var(--p);color:var(--p)}
+.chrome b{width:8px;height:8px;border-radius:50%;background:var(--p);display:inline-block}
+.chrome b+b{background:var(--y);border:1px solid var(--c)}
+.chrome span{margin-left:6px;border:1px solid currentColor;padding:0 6px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph{height:104px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--phtext);text-align:center;padding:0 10px}
+.open{display:block;background:var(--c);border:2px solid var(--c);color:var(--ink);text-align:center;padding:6px;font-size:12px;font-weight:500;text-decoration:none}
+.open.alt{background:var(--p);border-color:var(--p)}
+.lab{font-family:'Silkscreen',monospace;font-size:11px;color:var(--p);margin:0 0 3px}
+.lab.c{color:var(--c)}
+.sec p,.sec li{font-size:12px;line-height:1.55;margin:0}
+.sec ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.ph-txt{color:var(--ph-fg);background:var(--ph-bg);padding:3px 6px}
+.login{border:2px dashed var(--c);padding:7px 9px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px}
+.login small{grid-column:1/-1;font-size:11px;color:var(--ph-fg)}
+.login .px{font-size:11px;color:var(--p)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:11px;border:1.5px solid var(--c);color:var(--c);border-radius:99px;padding:1px 8px}
+.tags.alt span{border-color:var(--p);color:var(--p)}
+.dim{opacity:.65}
+.status{display:flex;align-items:center;gap:14px;background:var(--status-bg);border-top:2px solid var(--status-line);padding:7px 12px;font-size:12px;color:var(--status-fg);flex-wrap:wrap}
+.status .r{margin-left:auto}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--status-fg);margin-right:6px}
+.more{border-top:2px dashed var(--c);padding-top:8px}
+</style>
+</head>
+<body>
+<h2 class="sr-only">Sketch of the projects tab with a dark and light mode switch at the top right of the navigation bar and a game tab as the last item</h2>
+<div class="os" id="os">
+  <div class="nav px">
+    <span class="tab">home</span><span class="tab on">projects</span><span class="tab">how i build</span><span class="tab">contact</span><span class="tab"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i>game</span>
+    <button class="sw" id="sw" type="button" role="switch" aria-checked="false" aria-label="Switch between dark and light mode"><i class="ti ti-moon" aria-hidden="true"></i><span class="k"></span><i class="ti ti-sun" aria-hidden="true"></i></button>
+  </div>
+  <div class="desk">
+
+    <div class="win">
+      <div class="tb p px"><span class="t">pharmacy-pos.exe</span><span class="pill">live demo</span><i></i><i></i></div>
+      <div class="body">
+        <div class="shot">
+          <div class="chrome"><b></b><b></b><span>[demo link]</span></div>
+          <div class="ph">screenshot of the dashboard goes here</div>
+        </div>
+        <a class="open" href="#">open the live demo ↗</a>
+        <div class="sec"><p class="lab">the problem</p><p class="ph-txt">[1 to 2 sentences on what a pharmacy owner was dealing with before this]</p></div>
+        <div class="sec"><p class="lab">technical breakdown</p>
+          <ul>
+            <li>One admin and unlimited staff accounts, enforced in the database with row level security</li>
+            <li>A sale starts as a pending prescription and is only recorded once payment is confirmed</li>
+            <li>Mobile-first admin view, so the owner checks sales from anywhere</li>
+          </ul>
+        </div>
+        <div class="sec"><p class="lab">the result</p><p class="ph-txt">[what it does now, in plain words, plus any real number you have]</p></div>
+        <div class="login">
+          <span class="px">admin</span><span>[demo email] / [password]</span>
+          <span class="px">staff</span><span>[demo email] / [password]</span>
+          <small>demo accounts with fake data only</small>
+        </div>
+        <div class="sec"><p class="lab">built with</p><div class="tags"><span>Next.js 14</span><span>TypeScript</span><span>Tailwind</span><span>shadcn/ui</span><span>Supabase</span><span>Vercel</span></div></div>
+      </div>
+    </div>
+
+    <div class="win c">
+      <div class="tb c px"><span class="t">barlen-school.exe</span><span class="pill">live site</span><i></i><i></i></div>
+      <div class="body">
+        <div class="shot alt">
+          <div class="chrome"><b></b><b></b><span>[site link]</span></div>
+          <div class="ph">screenshot of the homepage goes here</div>
+        </div>
+        <a class="open alt" href="#">open the site ↗</a>
+        <div class="sec"><p class="lab c">the problem</p><p class="ph-txt">[what the school was missing online]</p></div>
+        <div class="sec"><p class="lab c">technical breakdown</p>
+          <ul>
+            <li>Next.js 14 App Router with seven routes</li>
+            <li>One data file and one colour config change per school, so the template reskins quickly</li>
+            <li>Portal login and admission form are clearly marked as demo only</li>
+          </ul>
+        </div>
+        <div class="sec"><p class="lab c">the result</p><p class="ph-txt">[what the school got]</p></div>
+        <div class="login dim"><span class="px">login</span><span>none needed</span></div>
+        <div class="sec"><p class="lab c">built with</p><div class="tags alt"><span>Next.js 14</span><span>TypeScript</span><span>Tailwind</span></div></div>
+        <div class="sec more"><p class="lab c">more in this folder</p><p class="dim">royal-kids.exe, berlin-eportal.exe, 4 automations, drawing board (in design)</p></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="status px"><span>lolia.os</span><span>file</span><span>view</span><span class="r"><i class="dot"></i>online</span><span>tue 10:42</span></div>
+</div>
+<script>
+var os=document.getElementById('os'),sw=document.getElementById('sw');
+sw.addEventListener('click',function(){var l=os.classList.toggle('light');sw.setAttribute('aria-checked',String(l))});
+</script>
+</body>
+</html>

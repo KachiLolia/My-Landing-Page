@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# private working notes and other people's inspiration images: keep off GitHub
+PRD.md
+CLAUDE.md
+design/inspo
