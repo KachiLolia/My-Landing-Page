@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* One scrapbook board: interlocking cut-paper cards, a hero whose cutout pops out of its window, links as chunky stickers. Single committed look in pink and butter. */
+/* One scrapbook board: interlocking cut-paper cards, a hero whose cutout pops out of its window, links as chunky stickers. Four colour themes, butter by default. */
 :root{
   --pink:#F8C8D8;
   --butter:#FBE9A6;
@@ -20,13 +20,18 @@
   --display:'Bagel Fat One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
   --script:'Caveat','Segoe Print','Bradley Hand',cursive;
   --mono:'DM Mono','SFMono-Regular',Menlo,Consolas,monospace;
-  --hero-bg:#FBE9A6;
   color-scheme:light;
 }
+/* The four colour themes. The dots under the name switch data-theme on <html>.
+   page: background, hero-bg: photo card, dark1 and dark2: the dark cards, t1 to t3: the light tiles, pill: the join button. */
+:root,[data-theme="butter"]{--page:var(--pink);--hero-bg:var(--butter);--dark1:var(--maroon);--dark2:var(--navy);--t1:var(--lilac);--t2:var(--cream);--t3:var(--butter);--pill:var(--butter)}
+[data-theme="pink"]{--page:var(--butter);--hero-bg:var(--pink);--dark1:var(--navy);--dark2:var(--maroon);--t1:var(--cream);--t2:var(--lilac);--t3:var(--pink);--pill:var(--butter)}
+[data-theme="lilac"]{--page:var(--cream);--hero-bg:var(--lilac);--dark1:var(--navy);--dark2:var(--maroon);--t1:var(--butter);--t2:var(--pink);--t3:var(--lilac);--pill:var(--butter)}
+[data-theme="cream"]{--page:var(--lilac);--hero-bg:var(--cream);--dark1:var(--maroon);--dark2:var(--navy);--t1:var(--pink);--t2:var(--butter);--t3:var(--cream);--pill:var(--pink)}
 *{box-sizing:border-box}
-html{background:var(--pink)}
+html{background:var(--page);transition:background .4s}
 body{
-  background:var(--pink);color:var(--navy);
+  background:var(--page);color:var(--navy);transition:background .4s;
   font-family:var(--mono);font-size:14px;line-height:1.4;
   padding-block:16px 28px;
   padding-left:max(16px,env(safe-area-inset-left,0px));
@@ -39,21 +44,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   max-width:460px;margin:0 auto;
   display:grid;gap:12px;
   grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"nav" "hero" "cards" "links" "ticker";
+  grid-template-areas:"nav" "hero" "cards" "drops" "links" "ticker";
 }
-.nav{grid-area:nav}.hero{grid-area:hero}.cards{grid-area:cards}.links{grid-area:links}.ticker{grid-area:ticker}
+.nav{grid-area:nav}.hero{grid-area:hero}.cards{grid-area:cards}.drops{grid-area:drops}.links{grid-area:links}.ticker{grid-area:ticker}
 
 .nav{
   display:flex;align-items:center;gap:10px;
-  background:var(--maroon);border-radius:99px;padding:6px 16px 6px 6px;
+  background:var(--dark1);transition:background .4s;border-radius:99px;padding:6px 16px 6px 6px;
 }
 .logo{
   flex:none;width:34px;height:34px;border-radius:50%;background:var(--butter);color:var(--maroon);
   display:grid;place-items:center;font-family:var(--display);font-size:19px;line-height:1;
 }
 .sweet{
-  flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 9px;
-  font-size:12px;color:var(--butter);letter-spacing:.02em;
+  flex:1;min-width:0;display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:clamp(3px,1.4vw,9px);
+  font-size:clamp(9px,2.95vw,12px);color:var(--butter);letter-spacing:.02em;
 }
 .sweet svg{width:9px;height:9px;fill:var(--pink);flex:none}
 
@@ -65,7 +70,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 }
 .stage{
   --tl:28px;--tr:28px;--br:28px;--bl:90px;
-  position:relative;aspect-ratio:1/1.04;margin-top:8px;
+  position:relative;aspect-ratio:1/.96;margin-top:8px;
 }
 .blob{
   position:absolute;left:5%;right:5%;bottom:0;height:72%;
@@ -90,7 +95,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   position:absolute;top:-2px;right:0;width:70px;height:70px;border-radius:50%;
   background:var(--navy);color:var(--pink);
   display:grid;place-items:center;text-align:center;
-  font-family:var(--script);font-size:21px;line-height:.95;
+  font-family:var(--script);font-size:27px;line-height:.95;
   transform:translate3d(calc(var(--px,0)*-10px),calc(var(--py,0)*-6px),40px) rotate(12deg);
 }
 .spark{position:absolute;width:20px;height:20px;fill:var(--maroon);animation:twinkle 3.2s ease-in-out infinite}
@@ -103,7 +108,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 }
 .bar i{display:block;height:100%;width:0;background:var(--maroon)}
 .name{
-  margin:16px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(62px,19vw,84px);line-height:1;
+  margin:12px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(62px,19vw,84px);line-height:1;
   display:flex;justify-content:center;gap:3px;color:var(--navy);
 }
 .name span{padding:0 7px;border-radius:10px;display:inline-block;transition:transform .25s,background .4s}
@@ -115,9 +120,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 .name span:hover{transform:rotate(0deg) translateY(-6px) scale(1.08)}
 .tag{
   margin:8px 0 0;text-align:center;font-family:var(--script);font-size:28px;line-height:1.1;color:var(--maroon);
-  text-decoration:underline wavy var(--maroon) 1px;text-underline-offset:6px;
 }
-.dots{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.bio{margin:8px auto 0;max-width:40ch;padding:0 6px;text-align:center;text-wrap:balance;font-size:13px;line-height:1.45}
+.dots{display:flex;gap:14px;justify-content:center;margin-top:12px}
 .dots button{
   width:26px;height:26px;border-radius:50%;border:2px solid var(--navy);padding:0;cursor:pointer;
   transition:transform .2s;
@@ -130,13 +135,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   position:relative;display:flex;flex-direction:column;justify-content:space-between;
   min-height:150px;padding:14px;color:var(--butter);
   transform:perspective(800px) rotate(var(--r,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition:transform .2s;will-change:transform;
+  transition:transform .2s,background .4s;will-change:transform;
 }
-.big.dev{--r:-2deg;background:var(--navy);border-radius:26px 26px 26px 8px}
-.big.content{--r:2deg;background:var(--maroon);border-radius:26px 26px 8px 26px}
+.big.dev{--r:-2deg;background:var(--dark2);border-radius:26px 26px 26px 8px}
+.big.content{--r:2deg;background:var(--dark1);border-radius:26px 26px 8px 26px}
 .big:hover{transform:perspective(800px) rotate(0deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03)}
 .big .n{font-size:11px;color:var(--pink)}
-.big h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(25px,7.2vw,32px);line-height:1}
+.big h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,7.2vw,32px);line-height:1}
 .big .go{
   position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;
   display:grid;place-items:center;
@@ -149,36 +154,52 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   border:1px solid currentColor;border-radius:99px;padding:2px 8px;color:var(--pink);
 }
 
+@media (max-width:859px){
+  .big .go{top:12px;bottom:auto}
+  .big:has(.soon) .go{display:none}
+}
+
+/* Things to share: products, classes, free resources. Colours rotate by themselves. */
+.drops{display:grid;gap:10px}
+.drop{background:var(--t1);color:var(--navy);--r:.5deg}
+.drop:nth-child(even){--r:-.5deg}
+.drop:nth-child(3n+2){background:var(--t2)}
+.drop:nth-child(3n){background:var(--t3)}
+.tile.drop b{font-size:20px}
+.tile.drop small{font-size:12px;opacity:1;white-space:normal}
+.tile.drop svg.ic{color:var(--maroon);width:28px;height:28px}
+.drop .join{background:var(--maroon);color:var(--butter)}
+
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{
   display:flex;align-items:center;gap:10px;min-width:0;border-radius:22px;padding:13px 14px;
   transform:perspective(700px) rotate(var(--r,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition:transform .2s;will-change:transform;
+  transition:transform .2s,background .4s;will-change:transform;
 }
 .tile:hover{transform:perspective(700px) rotate(0deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04)}
 .tile svg.ic{flex:none;width:24px;height:24px}
 .tile .tx{min-width:0;display:flex;flex-direction:column}
 .tile b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1}
 .tile small{font-size:11px;color:inherit;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.news{grid-column:span 2;background:var(--cream);color:var(--navy);--r:-.6deg}
+.news{grid-column:span 2;background:var(--t2);color:var(--navy);--r:-.6deg}
 .news svg.ic{color:var(--maroon);width:28px;height:28px}
 .news b{font-family:var(--script);font-size:30px;line-height:1}
 .news small{font-size:12px;color:var(--maroon);opacity:1}
 .join{
-  margin-left:auto;flex:none;background:var(--butter);color:var(--maroon);
+  margin-left:auto;flex:none;background:var(--pill);color:var(--maroon);
   font-family:var(--display);font-size:15px;border-radius:99px;padding:7px 15px;
 }
-.ig,.tt{background:var(--butter);color:var(--navy)}
+.ig,.tt{background:var(--t3);color:var(--navy)}
 .ig{--r:-1deg}.tt{--r:1deg}
 .ig svg.ic,.tt svg.ic{color:var(--maroon)}
-.xx{background:var(--lilac);color:var(--navy);--r:1deg}
-.li{background:var(--navy);color:var(--butter);--r:-1deg}
+.xx{background:var(--t1);color:var(--navy);--r:1deg}
+.li{background:var(--dark2);color:var(--butter);--r:-1deg}
 .li svg.ic{color:var(--pink)}
 
 .ticker{
-  background:var(--maroon);border-radius:99px;padding:9px 0;overflow:hidden;transform:rotate(-1.2deg);margin-inline:-6px;
+  background:var(--dark1);transition:background .4s;border-radius:99px;padding:9px 0;overflow:hidden;transform:rotate(-1.2deg);margin-inline:-6px;
 }
-.track{display:flex;width:max-content;animation:mq 22s linear infinite;color:var(--butter);font-family:var(--display);font-size:19px}
+.track{display:flex;width:max-content;animation:mq 40s linear infinite;color:var(--butter);font-family:var(--display);font-size:19px}
 .track span{padding-right:22px;white-space:nowrap}
 
 .toast{
@@ -198,11 +219,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   .board{
     max-width:1080px;gap:16px;padding:18px;border:6px solid var(--navy);border-radius:42px;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-rows:auto auto 1fr auto;
-    grid-template-areas:"nav nav" "hero cards" "hero links" "ticker ticker";
+    grid-template-rows:auto auto auto 1fr auto;
+    grid-template-areas:"nav nav" "hero cards" "hero drops" "hero links" "ticker ticker";
   }
+  .hero{position:sticky;top:18px;align-self:start}
+  .drops{gap:16px}
+  .tile.drop b{font-size:28px}
+  .tile.drop small{font-size:13px}
+  .tile.drop svg.ic{width:38px;height:38px}
   .name{font-size:96px}
   .tag{font-size:32px}
+  .bio{font-size:14px}
   .big{min-height:210px}
   .big h2{font-size:34px}
   .links{align-content:stretch;grid-auto-rows:1fr}
@@ -249,15 +276,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
       <svg class="spark a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
       <svg class="spark b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
       <svg class="spark c" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
-      <div class="sticker" aria-hidden="true">hey,<br>it's me</div>
+      <div class="sticker" aria-hidden="true">hi there</div>
       <div class="bar" aria-hidden="true"><i id="bar"></i></div>
     </div>
     <h1 class="name" id="name" aria-label="Lolia"><span>L</span><span>o</span><span>l</span><span>i</span><span>a</span></h1>
     <p class="tag">The Lazy Perfectionist</p>
-    <div class="dots" id="dots" role="group" aria-label="Change the card colour">
-      <button type="button" data-c="#F8C8D8" style="background:#F8C8D8" aria-label="Baby pink" aria-pressed="false"></button>
-      <button type="button" data-c="#C9C4E6" style="background:#C9C4E6" aria-label="Lilac" aria-pressed="false"></button>
-      <button type="button" data-c="#FFF8EE" style="background:#FFF8EE" aria-label="Cream" aria-pressed="false"></button>
+    <p class="bio">Hi, welcome to my corner of the internet. I create content and build software. Look around, stay a while.</p>
+    <div class="dots" id="dots" role="group" aria-label="Change the page colours">
+      <button type="button" data-t="butter" data-c="#FBE9A6" style="background:#FBE9A6" aria-label="Yellow" aria-pressed="true"></button>
+      <button type="button" data-t="pink" data-c="#F8C8D8" style="background:#F8C8D8" aria-label="Baby pink" aria-pressed="false"></button>
+      <button type="button" data-t="lilac" data-c="#C9C4E6" style="background:#C9C4E6" aria-label="Lilac" aria-pressed="false"></button>
+      <button type="button" data-t="cream" data-c="#FFF8EE" style="background:#FFF8EE" aria-label="Cream" aria-pressed="false"></button>
     </div>
   </section>
 
@@ -274,10 +303,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
     </a>
   </nav>
 
-  <nav class="links" aria-label="Links">
+  <!-- THINGS TO SHARE: products, classes, free resources. Newest goes at the top, right under this note.
+       To add one, copy this, take it out of the note, and change the link and the words:
+
+    <a class="tile drop" data-tilt href="LINK" target="_blank" rel="noopener">
+      <span class="tx"><b>name of the thing</b><small>one short line about it</small></span>
+      <span class="join">get it</span>
+    </a>
+  -->
+  <nav class="drops" aria-label="Things to share">
+    <a class="tile drop" data-tilt href="https://buy-lolia-a-drink.vercel.app" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14M6.500 8l1.300 13h8.400L17.500 8M12 8l1.500-6H17M7.200 14h9.600"/></svg>
+      <span class="tx"><b>get me a drink</b><small>pick one from the fridge</small></span>
+      <span class="join">cheers</span>
+    </a>
+  </nav>
+
+  <nav class="links" aria-label="Socials">
     <a class="tile news" data-tilt href="https://thelazyperfectionisthub.substack.com/" target="_blank" rel="noopener">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5L12 13l8.5-5.5"/></svg>
-      <span class="tx"><b>The Newsletter</b><small>read the latest, subscribe</small></span>
+      <span class="tx"><b>Substack</b><small>read the latest, subscribe</small></span>
       <span class="join">join</span>
     </a>
     <a class="tile ig" data-tilt href="https://www.instagram.com/_lolia.emilia" target="_blank" rel="noopener">
@@ -300,10 +345,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 
   <div class="ticker" aria-hidden="true">
     <div class="track">
-      <span>builds things *</span><span>tells stories *</span><span>lazy, but perfect *</span>
-      <span>builds things *</span><span>tells stories *</span><span>lazy, but perfect *</span>
-      <span>builds things *</span><span>tells stories *</span><span>lazy, but perfect *</span>
-      <span>builds things *</span><span>tells stories *</span><span>lazy, but perfect *</span>
+      <span>builds things *</span><span>tells stories *</span><span>chaotic but neutral *</span><span>does her best *</span><span>is just a girl *</span>
+      <span>builds things *</span><span>tells stories *</span><span>chaotic but neutral *</span><span>does her best *</span><span>is just a girl *</span>
+      <span>builds things *</span><span>tells stories *</span><span>chaotic but neutral *</span><span>does her best *</span><span>is just a girl *</span>
+      <span>builds things *</span><span>tells stories *</span><span>chaotic but neutral *</span><span>does her best *</span><span>is just a girl *</span>
     </div>
   </div>
 </main>
@@ -311,7 +356,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 
 <script>
 (function(){
-  var PINK='#F8C8D8',LILAC='#C9C4E6',CREAM='#FFF8EE',BUTTER='#FBE9A6',NAVY='#3a345b',MAROON='#670626';
+  var PINK='#F8C8D8',LILAC='#C9C4E6',CREAM='#FFF8EE',BUTTER='#FBE9A6',MAROON='#670626';
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero=document.getElementById('hero'),stage=document.getElementById('stage'),blob=document.getElementById('blob'),fig=document.getElementById('fig');
   var shots=[].slice.call(document.querySelectorAll('.shot')),bar=document.getElementById('bar');
@@ -330,7 +375,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   }
   function paintBlob(){
     var l=looks[i],c=l.c;
-    if(c.toLowerCase()===heroBg.toLowerCase())c=NAVY;
+    if(c.toLowerCase()===heroBg.toLowerCase())c=BUTTER;
     blob.style.background=c;
     stage.style.setProperty('--tl',l.r[0]+'px');stage.style.setProperty('--tr',l.r[1]+'px');
     stage.style.setProperty('--br',l.r[2]+'px');stage.style.setProperty('--bl',l.r[3]+'px');
@@ -345,16 +390,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
     bar.style.width='100%';
   }
   function start(){clearInterval(timer);timer=setInterval(function(){show(i+1)},5000)}
-  function setHero(c){
-    heroBg=c;
-    document.documentElement.style.setProperty('--hero-bg',c);
-    dots.forEach(function(d){d.setAttribute('aria-pressed',String(d.dataset.c===c))});
+  function setTheme(dot){
+    heroBg=dot.dataset.c;
+    document.documentElement.dataset.theme=dot.dataset.t;
+    dots.forEach(function(d){d.setAttribute('aria-pressed',String(d===dot))});
     paintBlocks();paintBlob();
   }
-  dots.forEach(function(d){d.addEventListener('click',function(){setHero(d.dataset.c)})});
+  dots.forEach(function(d){d.addEventListener('click',function(){setTheme(d)})});
   stage.addEventListener('click',function(){show(i+1);start()});
   stage.style.cursor='pointer';
-  setHero(BUTTER);show(0);start();
+  setTheme(dots[0]);show(0);start();
 
   function tilt(el,max,extra){
     el.addEventListener('pointermove',function(e){
