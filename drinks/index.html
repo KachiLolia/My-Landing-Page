@@ -8,12 +8,6 @@
 <meta property="og:title" content="Buy Lolia a drink">
 <meta property="og:description" content="Pick a drink from the fridge and send it to Lolia.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>
-  // Runs before first paint, so the page never flashes the wrong theme.
-  var t; try { t = localStorage.getItem('theme') } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.dataset.theme = t;
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Parkinsans:wght@700;800&display=swap">
@@ -22,11 +16,7 @@
 <body>
 <main>
   <div class="intro">
-    <p>I build things. Drinks help. Pick one from the fridge and pay on Selar.</p>
-    <button class="lights" type="button" role="switch" aria-checked="true">
-      <span class="rocker" aria-hidden="true"></span>
-      <span>Lights</span>
-    </button>
+    <p>I'm just a girl who's trying to do a lot of things. A drink would really help.</p>
     <fieldset class="currency">
       <legend class="hidden">Currency</legend>
       <label><input type="radio" name="currency" value="NGN" autocomplete="off" checked><span>₦ Naira</span></label>

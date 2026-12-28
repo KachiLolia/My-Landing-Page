@@ -1,5 +1,5 @@
 /* A roadside shop in the pinks of the Selar page: baby pink wall, one stocked fridge.
-   Lights off, only the fridge glows. */
+   On a device set to dark, only the fridge glows. */
 :root {
   color-scheme: light;
   --wall: #f8c8d8;
@@ -19,19 +19,21 @@
   --glow: 0 0 0 transparent;
   --pay: #b02f56;
 }
-[data-theme='dark'] {
-  color-scheme: dark;
-  --wall: #2b0f19;
-  --wall-text: #f8dbe4;
-  --floor: #17070d;
-  --floor-text: #f0d3dc;
-  --body: #8f2344;
-  --body-edge: #5f132b;
-  --inside: #fff3f4;
-  --inside-shade: #f3cfd9;
-  --counter: #401a28;
-  --counter-text: #ffeef3;
-  --glow: 0 0 110px 10px rgb(255 190 208 / 0.34);
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --wall: #2b0f19;
+    --wall-text: #f8dbe4;
+    --floor: #17070d;
+    --floor-text: #f0d3dc;
+    --body: #8f2344;
+    --body-edge: #5f132b;
+    --inside: #fff3f4;
+    --inside-shade: #f3cfd9;
+    --counter: #401a28;
+    --counter-text: #ffeef3;
+    --glow: 0 0 110px 10px rgb(255 190 208 / 0.34);
+  }
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -66,14 +68,11 @@ main {
 }
 .intro {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 8px 16px;
+  gap: 12px;
 }
 .intro p { max-width: 34ch; }
 
 .currency {
-  grid-column: 1 / -1;
   justify-self: start;
   display: flex;
   background: var(--counter);
@@ -100,39 +99,6 @@ main {
 }
 .currency :checked + span { color: #fff; background: var(--pay); }
 .currency :focus-visible + span { outline: 3px solid var(--wall-text); outline-offset: 2px; }
-
-.lights {
-  flex: none;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  min-width: 52px;
-  min-height: 44px;
-  padding: 4px;
-  font: inherit;
-  font-size: 13px;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-.rocker {
-  position: relative;
-  width: 32px;
-  height: 42px;
-  border-radius: 5px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 2px 0 1px rgb(0 0 0 / 0.2);
-}
-.rocker::before {
-  content: '';
-  position: absolute;
-  inset: 8px 9px;
-  border-radius: 2px;
-  background: linear-gradient(#d3dadd 50%, #8d999f 50%);
-}
-[data-theme='dark'] .rocker { background: #c4ccc8; }
-[data-theme='dark'] .rocker::before { background: linear-gradient(#75827c 50%, #a9b4af 50%); }
 
 /* ---------- the fridge ---------- */
 .fridge {
@@ -254,7 +220,9 @@ fieldset { min-width: 0; padding: 0; border: 0; }
 .picked-art .art { height: 60px; }
 /* before anything is picked: the shadow of a bottle */
 .picked-art > svg { display: block; height: 60px; margin: auto; filter: brightness(0); opacity: 0.16; }
-[data-theme='dark'] .picked-art > svg { filter: brightness(0) invert(1); }
+@media (prefers-color-scheme: dark) {
+  .picked-art > svg { filter: brightness(0) invert(1); }
+}
 .picked { display: grid; justify-items: start; line-height: 1.25; }
 .picked strong { font-family: 'Parkinsans', 'DM Sans', sans-serif; font-weight: 700; font-size: 17px; }
 .pay {

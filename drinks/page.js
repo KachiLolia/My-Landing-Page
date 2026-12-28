@@ -85,27 +85,3 @@ for (const input of document.querySelectorAll('[name=currency]')) {
     if (picked) showPrice();
   });
 }
-
-/* ---------- the light switch ---------- */
-const lights = document.querySelector('.lights');
-const device = matchMedia('(prefers-color-scheme: dark)');
-
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  lights.setAttribute('aria-checked', String(theme === 'light'));
-}
-
-function savedTheme() {
-  try { return localStorage.getItem('theme'); } catch { return null; }
-}
-
-setTheme(document.documentElement.dataset.theme);
-lights.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  setTheme(next);
-  try { localStorage.setItem('theme', next); } catch {}
-});
-// Follow the device until the visitor touches the switch.
-device.addEventListener('change', () => {
-  if (!savedTheme()) setTheme(device.matches ? 'dark' : 'light');
-});
