@@ -27,6 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${px.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body>{children}</body>
     </html>
