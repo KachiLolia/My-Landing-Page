@@ -164,8 +164,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 .drops{display:grid;gap:10px}
 .drop{background:var(--t1);color:var(--navy);--r:.5deg}
 .drop:nth-child(even){--r:-.5deg}
-.drop:nth-child(3n+2){background:var(--t2)}
-.drop:nth-child(3n){background:var(--t3)}
+.drop:nth-child(3n+2){background:var(--t3)}
+.drop:nth-child(3n){background:var(--t2)}
 .tile.drop b{font-size:20px}
 .tile.drop small{font-size:12px;opacity:1;white-space:normal}
 .tile.drop svg.ic{color:var(--maroon);width:28px;height:28px}
@@ -231,10 +231,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
   .name{font-size:96px}
   .tag{font-size:32px}
   .bio{font-size:14px}
-  .big{min-height:210px}
+  .big{min-height:176px}
   .big h2{font-size:34px}
   .links{align-content:stretch;grid-auto-rows:1fr}
-  .tile{padding:20px 22px;gap:14px}
+  .tile{padding:15px 22px;gap:14px}
   .tile b{font-size:26px}
   .tile small{font-size:13px}
   .tile svg.ic{width:34px;height:34px}
@@ -314,6 +314,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
     </a>
   -->
   <nav class="drops" aria-label="Things to share">
+    <a class="tile drop" data-tilt href="https://makeavisionboard.vercel.app" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 16.500l-3.600-3.500a2.300 2.300 0 0 1 3.600-2.800 2.300 2.300 0 0 1 3.600 2.800z"/></svg>
+      <span class="tx"><b>vision board</b><small>make yours for 2027</small></span>
+      <span class="join">make it</span>
+    </a>
     <a class="tile drop" data-tilt href="https://buy-lolia-a-drink.vercel.app" target="_blank" rel="noopener">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14M6.500 8l1.300 13h8.400L17.500 8M12 8l1.500-6H17M7.200 14h9.600"/></svg>
       <span class="tx"><b>get me a drink</b><small>pick one from the fridge</small></span>
